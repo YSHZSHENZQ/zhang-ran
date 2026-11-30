@@ -11,7 +11,7 @@
 
 - `app/settings.gradle.kts` 没有子项目 `include`。`app/build.gradle.kts` 没有 AutoAccounting 模块或坐标。当前 APK 未接入该上游。
 - 微信 / 支付宝捕获在 `app/src/main/java/com/zhangran/app/capture/accessibility/AccessibilityCaptureService.kt`。服务把白名单支付结果页交给 `AccessibilityCapturePipeline`，再进入既有候选链，**只写待确认**。
-- `app/src/main/java/com/zhangran/app/autoaccounting/` 只有 `CaptureSourceMapper.kt`，负责来源字符串到 `CaptureSource` 的映射，不是上游采集核心。
+- `app/src/main/java/com/zhangran/app/autoaccounting/CaptureSourceMapper.kt` 负责来源字符串到 `CaptureSource` 的映射，不是上游采集核心。
 - 主 Manifest 实际声明见 §9。没有第二套采集实现。
 
 账然负责：产品 UI、上述自建捕获、领域模型与领域决策、最终交易、Pending、Dedup、统计、预算、备份、用户修改保护。
@@ -50,7 +50,7 @@ Repository → Room（待确认 / 日志 / 证据）
 
 ### 3.1 无障碍采集（已交付）
 
-`capture/accessibility/` 负责：
+`app/src/main/java/com/zhangran/app/capture/accessibility/` 负责：
 
 1. 只读微信、支付宝（包名见 `AccessibilityTargets`）。不通过 PackageManager 查询已安装应用。
 2. 采样只认事件包名自己的窗口（`PaymentWindowResolver`）。账然自身、桌面、最近任务和系统界面不当成支付页。
@@ -58,7 +58,7 @@ Repository → Room（待确认 / 日志 / 证据）
 4. 解析支付结果页（`AccessibilitySnapshotParser`）：有结果用语时必须是节点全文；微信在不是会话列表、树里没有结果用语、恰好一笔金额且有「完成」时记为支出。支付宝和其他包没有结果用语时不记。不猜分类、不猜账户。商户不得取导航、按钮、字段标签、支付方式或运营文案。
 5. 拒绝原因写入 `capture_logs`（`AccessibilityRejectionLog`），同一原因在限流窗口内只留一条。拒绝不写页面正文，不更新上次成功捕获时间，不创建交易。
 
-### 3.2 账然 `capture/`（接入与保真）
+### 3.2 账然 capture 根包（接入与保真）
 
 根包还有进程内接口类型，供校验、脱敏和写日志，**当前没有上游产出向它投递**：
 
@@ -68,7 +68,7 @@ Repository → Room（待确认 / 日志 / 证据）
 
 本层不决定 Pending / Confirmed，不直接写正式交易的状态。
 
-### 3.3 账然 `autoaccounting/`
+### 3.3 账然 autoaccounting 包
 
 只有 `CaptureSourceMapper`：把来源字符串映射到 §5 的枚举。映射不到时不猜默认值。
 
@@ -364,7 +364,7 @@ overallConfidence
 
 ## 15. 重复
 
-重复判断由账然负责（`domain/service/Dedup.kt`）。
+重复判断由账然负责（`app/src/main/java/com/zhangran/app/domain/service/Dedup.kt`）。
 
 判定规则见 `docs/03_领域模型与业务规则.md` §12（三级判定 + ±180 秒窗口）。当前 APK 未接入 AutoAccounting，没有另一套判重。
 
