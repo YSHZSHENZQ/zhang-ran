@@ -83,7 +83,7 @@
 
 ## 6. 上游应用自身的能力
 
-下列能力是该 commit 的上游应用自己声明或使用的，**不是**账然 `AndroidManifest.xml` 里的声明：通知监听、无障碍、短信、前台服务、`INTERNET`、`QUERY_ALL_PACKAGES`、崩溃上报、云更新与许可校验、本地 HTTP 服务、AI 提供方、汇率、WebView 与 JS 规则、悬浮窗、手势注入、DEX 反射。
+下列能力是该 commit 的上游应用自己声明或使用的，**不是**账然 `app/src/main/AndroidManifest.xml` 里的声明：通知监听、无障碍、短信、前台服务、`INTERNET`、`QUERY_ALL_PACKAGES`、崩溃上报、云更新与许可校验、本地 HTTP 服务、AI 提供方、汇率、WebView 与 JS 规则、悬浮窗、手势注入、DEX 反射。
 
 账然主清单实际声明见 `docs/07_自动记账与AutoAccounting集成.md` §9。领域层不读取上游数据库，也不持有上游类型。
 
