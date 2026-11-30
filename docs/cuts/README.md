@@ -18,6 +18,7 @@
 | UX-1 | 2026-11-24 | MERGED（2026-11-24 15:08:57 Asia/Hong_Kong，合并提交 `40055ceb`） | 首页「最近交易」一眼区分待确认与已入账，本月合计仍只含已确认。 | [#7](https://github.com/YSHZSHENZQ/zhang-ran/pull/7) | [cut-2026-11-24-UX-1.md](cut-2026-11-24-UX-1.md) |
 | DOC-1 | 2026-11-24 | MERGED（2026-11-24 18:53:37 Asia/Hong_Kong，合并提交 `a3ede33a`；含 CR-1） | 只读 `README.md` 与 `AGENTS.md` 就能知道进度、文档入口、构建测试、禁止事项和已知缺口。 | [#8](https://github.com/YSHZSHENZQ/zhang-ran/pull/8) | [cut-2026-11-24-DOC-1.md](cut-2026-11-24-DOC-1.md) |
 | TF-1 | 2026-11-24 | MERGED（2026-11-30 00:20:16 Asia/Hong_Kong，合并提交 `738525b3`；含 CR-1/CR-2/CR-3） | 只改测试，修好 7 条失败的 instrumented 测试，全量 270/0、JVM 636/0，不削弱断言。 | [#9](https://github.com/YSHZSHENZQ/zhang-ran/pull/9) | [cut-2026-11-24-TF-1.md](cut-2026-11-24-TF-1.md) |
-| DOC-2 | 2026-11-30 | APPROVED（2026-11-30 13:44 Asia/Hong_Kong；基线 `738525b3`；合并需 Owner 本人批准） | 开发文档按代码事实梳理：采集写成自建无障碍、AutoAccounting 未接入，进度与测试基线写到 TF-1，代码地图只留 `AGENTS.md` §12.3。 | 待开 PR | [cut-2026-11-30-DOC-2.md](cut-2026-11-30-DOC-2.md) |
+| DOC-2 | 2026-11-30 | MERGED（2026-11-30 14:52:30 Asia/Hong_Kong，合并提交 `f825303e`） | 开发文档按代码事实梳理：采集写成自建无障碍、AutoAccounting 未接入，进度与测试基线写到 TF-1，代码地图只留 `AGENTS.md` §12.3。 | [#10](https://github.com/YSHZSHENZQ/zhang-ran/pull/10) | [cut-2026-11-30-DOC-2.md](cut-2026-11-30-DOC-2.md) |
+| DOC-3 | 2026-11-30 | APPROVED（2026-11-30 15:02 Asia/Hong_Kong；基线 `f825303e`；合并需 Owner 本人批准） | 按代码对齐 `docs/02/06/07/08` 与关于页：去掉 72 小时、WorkManager、「本页不实现」和把内嵌写成现状的表述；产品行为不变。 | 待开 PR | [cut-2026-11-30-DOC-3.md](cut-2026-11-30-DOC-3.md) |
 
 脱敏检索记录见 [redaction-check.txt](redaction-check.txt)。
