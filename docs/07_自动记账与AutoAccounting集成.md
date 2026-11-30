@@ -44,7 +44,7 @@ Repository → Room（待确认 / 日志 / 证据）
 
 ### 2.1 受控上游补丁
 
-当前没有上游模块，也没有宿主补丁仓。双 APK 时期的 `IAppAdapter` 注册方式不是现状。原 `zhangran://capture` 接收入口已删除。
+当前没有上游模块，也没有宿主补丁仓。双 APK 时期的 `IAppAdapter` 注册方式不是现状。原 zhangran://capture 接收入口已删除。
 
 ## 3. 职责划分
 
@@ -481,7 +481,7 @@ AutoAccounting **未接入**。没有对应的 Gradle 模块，也没有进行�
 - 不把上游源码或坐标写进 `app/settings.gradle.kts` / `app/build.gradle.kts`
 - 不把上游 UI 放进账然导航
 - 不按旧的多权限矩阵去改 Manifest（现行权限以 §9 为准）
-- 不恢复 `zhangran://capture`
+- 不恢复 zhangran://capture
 - 不把 Xposed / LSPosed、Shizuku、OCR、短信或通知监听当成已经可用的通道
 
 旧讨论里出现过、但没有落地的步骤（库化、剥离 Xposed、进程内交出上游产出、两套 Room 库隔离、悬浮窗面板、按上游版本重跑映射）全部属于本节，不是 §1 到 §23 的现状。
