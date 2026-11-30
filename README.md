@@ -2,7 +2,7 @@
 
 > 个人本地优先、隐私优先的 Android 自动记账应用。
 
-版本：v0.1 ｜ 分支：`dev` ｜ 基线：`40055cebbd4db3c74a6e06f70f1a514a0cd86e61`（UX-1 PR #7 合并提交）
+版本：v0.1 ｜ 分支：`dev` ｜ 基线：`738525b3a712609ec689ccdae3cd884a0dacbd53`（TF-1 PR #9 合并提交）
 
 ## 项目目标
 
@@ -20,7 +20,7 @@
 
 ## 当前进度
 
-手工记账闭环已交付。待确认、确认入账和去重已交付。微信与支付宝无障碍捕获、可导出的拒绝日志、FX-1 的窗口规则与微信成功页规则已交付。首页「最近交易」可区分待确认与已确认（UX-1）。高置信自动入账不做。解析规则页仍是占位。
+手工记账闭环已交付。待确认、确认入账和去重已交付。微信与支付宝无障碍捕获、可导出的拒绝日志、FX-1 的窗口规则与微信成功页规则已交付。首页「最近交易」可区分待确认与已确认（UX-1）。DOC-1 已合并。TF-1 已合并：设备测试连续 2 次 270/0，JVM 636/0。高置信自动入账不做。解析规则页仍是占位。
 
 > 进度细节与已知缺口只写在 `AGENTS.md` §0.2（**唯一入口**）。本节不得与 §0.2 矛盾。
 >
@@ -28,19 +28,15 @@
 
 ## 采集与识别能力来源
 
-微信与支付宝无障碍捕获已在本仓库 `app` 模块交付。AutoAccounting **尚未**作为 Gradle 模块接入：`app/settings.gradle.kts` 没有子项目，`app/build.gradle.kts` 的依赖里也没有该模块；上游代码不入库、不参与构建。
+微信与支付宝无障碍捕获在 `app/src/main/java/com/zhangran/app/capture/accessibility/AccessibilityCaptureService.kt`。结果进入候选链，只进待确认。AutoAccounting **尚未**作为 Gradle 模块接入：`app/settings.gradle.kts` 没有子项目，`app/build.gradle.kts` 的依赖里也没有该模块。上游代码不入库、不参与构建。
 
-目标内嵌方案、Adapter 边界与许可证见 `docs/07_自动记账与AutoAccounting集成.md` 与 `docs/10_AutoAccounting接入结论.md`。模块是否已经编进当前 APK，以 `AGENTS.md` §0.2 的代码事实为准。
+采集规则、权限与许可证见 `docs/07_自动记账与AutoAccounting集成.md`。上游仓库的调研记录见 `docs/10_AutoAccounting接入结论.md`，不是当前构建。
 
-## AutoAccounting 使用边界（自用，不分发）
+## 使用边界（自用，不分发）
 
 - 本项目当前定位：**个人本地自用，不上架任何应用商店、不对外分发**。
-- AutoAccounting 上游仓库声明许可证为 GPL-3.0；内嵌后账然为 GPL-3.0 衍生作品。按"仅自用、不再分发"的口径，不触发分发义务。
-- 因此必须遵守（详见 `07` §20）：
-  - 采集核心的目标形态仍是 **Gradle 模块内嵌**，来源与 commit 记录在 `docs/10`；当前构建尚未纳入该模块（`AGENTS.md` §0.2）；
-  - 升级走 `07` §22 的采集核心版本合并流程；
-  - 保留上游 LICENSE 与版权声明（含其依赖的第三方许可）；
-  - 若未来要公开分发、闭源分发或商业化，必须先重新做许可证合规评估，或重做采集层。
+- 当前 APK 未含上游代码，不构成 GPL 衍生。说明见 `docs/07_自动记账与AutoAccounting集成.md` §20。
+- 若未来要公开分发、闭源分发或商业化，必须先重新做许可证合规评估。
 
 ## 快速开始
 
@@ -66,13 +62,13 @@ cd app
 ./gradlew connectedDebugAndroidTest
 ```
 
-仓库里的 `app/gradlew` 权限是 `100644`，换行是 CRLF（`git ls-files -s app/gradlew` 为 `100644`，`git show HEAD:app/gradlew` 含 CR）。全新检出后要先转成 LF 并加上可执行位，才能运行上面的 `./gradlew`。在 `app/` 下：
+仓库里的 `app/gradlew` 权限是 `100644`，换行是 CRLF。全新检出后要先转成 LF 并加上可执行位，才能运行上面的 wrapper。在 `app/` 下：
 
 ```bash
 perl -pi -e 's/\r$//' gradlew && chmod +x gradlew
 ```
 
-Linux 的 GNU sed 也可以写成 `sed -i 's/\r$//' gradlew && chmod +x gradlew`。macOS 的 BSD sed 要写成 `sed -i '' 's/\r$//' gradlew && chmod +x gradlew`。这是本地改动，不要提交。
+Linux 的 GNU sed 与 macOS 的 BSD sed 写法不同，都只改本地的 `app/gradlew`，不要提交。
 
 打开应用：
 
@@ -86,17 +82,7 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 
 ## 技术基线
 
-- Android 16 / API 36
-- minSdk 31
-- Kotlin
-- Jetpack Compose
-- Material 3
-- Room
-- Hilt
-- Coroutines / Flow / StateFlow
-- WorkManager
-- Navigation Compose
-- 已交付的微信 / 支付宝无障碍捕获在本模块 `capture/`。AutoAccounting（GPL-3.0）尚未以 Gradle 模块接入；方案见 `docs/07`、`docs/10`。仅自用不分发
+版本以 `app/gradle/libs.versions.toml` 为准：AGP 9.4.1、Gradle 9.8.1、Kotlin 2.3.21（AGP 9 内建，不使用 `org.jetbrains.kotlin.android`；Compose 编译器插件同为 2.3.21）、KSP 2.3.12、Hilt 2.60.1、Room 2.8.4、Navigation Compose 2.9.8、Compose BOM 2026.09.00。`compileSdk` / `targetSdk` / `minSdk` 为 37 / 36 / 31。构建期 JVM 为 JDK 21。`compileSdk` 37 是 AndroidX / Compose 2026.09 要求依赖方至少编译到 API 37；`targetSdk` 仍为 36。
 
 **字体**：正文内置**微软雅黑**（`app/src/main/res/font/msyh.ttf`，从本机 TTC 提取为 TTF），
 与原型在 Windows 上的实际渲染一致。字体文件使 APK 约 43 MB。
@@ -105,41 +91,26 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 ## 文档入口
 
 - `AGENTS.md`：Agent 工作规则 + **当前进度 + 上手手册**（接手先读它；约定见 §0.4）
-- `docs/cuts/`：Owner 批准的 dated cut（索引 `docs/cuts/README.md`）。切口只约束该刀范围；冲突时以 `docs/01`–`docs/03` 与代码事实为准；新工作须有 Owner 批准的新切口
+- `docs/cuts/`：Owner 批准的 dated cut（索引 `docs/cuts/README.md`）。切口只约束该刀范围；冲突时以 `docs/01_产品需求.md`–`docs/03_领域模型与业务规则.md` 与代码事实为准；新工作须有 Owner 批准的新切口
 - `docs/01_产品需求.md`：为什么做、做什么、不做什么
 - `docs/02_产品规格.md`：产品行为规则
 - `docs/03_领域模型与业务规则.md`：数据模型和业务不变量（含领域决策规则）
 - `docs/04_技术架构.md`：实现架构和技术边界
 - `docs/05_UI设计系统.md`：视觉设计系统
 - `docs/06_UI组件与页面规格.md`：组件和页面行为
-- `docs/07_自动记账与AutoAccounting集成.md`：采集与识别能力集成（采集侧 SSOT）
+- `docs/07_自动记账与AutoAccounting集成.md`：自动记账采集（无障碍，采集侧 SSOT）
 - `docs/08_测试与验收标准.md`：测试和完成标准
 - `docs/09_总结经验教训.md`：已发生的关键问题与对策（只加不改；**动手前先读**）
-- `docs/10_AutoAccounting接入结论.md`：采集核心可行性结论、内嵌接口事实、输出模型关键事实与版本锚点
+- `docs/10_AutoAccounting接入结论.md`：AutoAccounting 调研结论（未接入）；版本锚点与上游接口事实留在调研记录里
 - `docs/11_真机契约验证记录.md`：真机实测记录（历史说明见文件头；取库读库方法仍适用）
 - `prototype/账然_UI原型.html`：UI 视觉参考（**视觉唯一真值**；示例数据不作为行为与数据依据）
 - `docs/backup/`：历史审查报告与决策记录归档
 - `app/`：**Gradle 工程根目录**（所有代码集中在此；工作区根目录不放代码）
   - 工程内：`settings.gradle.kts`、`build.gradle.kts`、`gradle.properties`、`gradlew(.bat)`、`gradle/libs.versions.toml`（唯一版本来源）
   - 源码：`app/src/main/java/com/zhangran/app/`（包结构与代码地图见 `AGENTS.md` §12.3）
-  - 资源：`app/src/main/res/`（含 `font/msyh.ttf`、`values/themes.xml` 系统栏外观）
-  - 构建命令：`cd app; .\gradlew.bat <task>`（Windows）；`cd app && ./gradlew <task>`（Linux / macOS）
+  - 资源：`app/src/main/res/`（含 `app/src/main/res/font/msyh.ttf`、`app/src/main/res/values/themes.xml` 系统栏外观）
+  - 构建命令在 `app/` 下执行 wrapper（Windows 用 `gradlew.bat`，Linux / macOS 用 `gradlew`）
   - **构建前置：构建期 JVM 必须是 JDK 21+**（Hilt 生成的 Java 编译任务不跟随 Gradle toolchain）
-- `AutoAccounting/`：上游参考项目（本地克隆，仅用于接入分析，已 gitignore，不作为本项目提交对象）
-
-## 构建基线
-
-| 项 | 值 |
-|---|---|
-| AGP / Gradle | 9.4.1 / 9.8.1 |
-| Kotlin | AGP 9 内建（**不再使用** `org.jetbrains.kotlin.android` 插件）；Compose 编译器插件 2.3.21 |
-| KSP / Hilt / Room | 2.3.12 / 2.60.1 / 2.8.4 |
-| Navigation Compose | 2.9.8 |
-| JDK | **21**（构建期 JVM；Java 版本另由 Gradle toolchain 声明） |
-| `compileSdk` / `targetSdk` / `minSdk` | **37** / 36 / 31 |
-| Compose BOM | 2026.09.00 |
-
-说明：`compileSdk` 为 37 是依赖侧硬要求（AndroidX/Compose 2026.09 要求依赖方 compile 到 API ≥ 37）；`targetSdk` 保持 36，运行时行为不变。版本唯一来源为 `app/gradle/libs.versions.toml`。
 
 ## 文档优先级
 
@@ -156,10 +127,10 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 
 补充规则：
 
-- 采集与识别侧的冲突（枚举取值、来源映射、工作模式、权限）以 `07` 为准；`02` §19 只是产品视角摘要。
+- 采集与识别侧的冲突（枚举取值、来源映射、工作模式、权限）以 `docs/07_自动记账与AutoAccounting集成.md` 为准；`docs/02_产品规格.md` §19 只是产品视角摘要。
 - UI 原型只用于确认视觉表现，不作为业务规则来源；原型中的示例数字、示例文件名、示例账户/支付方式不作为数据依据。
-- 本链路上不存在独立的"产品目标"文档，产品目标写在 `01_产品需求.md` §4。
-- 经 Owner 批准的 dated cut 只约束该刀；冲突时以 `docs/01`–`docs/03` 与代码事实为准。过时的 README 进度段不得压过已批准 cut 与代码事实。
+- 本链路上不存在独立的产品目标文档，产品目标写在 `docs/01_产品需求.md` §4。
+- 经 Owner 批准的 dated cut 只约束该刀；冲突时以 `docs/01_产品需求.md`–`docs/03_领域模型与业务规则.md` 与代码事实为准。过时的 README 进度段不得压过已批准 cut 与代码事实。
 
 ## MVP 非目标
 
