@@ -57,7 +57,7 @@
 | QJ-1 发包后 | 日志列表被 `SERVICE_CONNECTED` 顶上去。 |
 | 产品范围 | 高置信自动入账不做，除非另有经批准的 cut。 |
 | D5 | 已按 DOC-2 对齐文档。预算只从底栏进入。我的页数据管理没有「预算管理」入口（`app/src/main/java/com/zhangran/app/ui/screen/mine/MineScreen.kt` 的 `DataManagementSection`）。 |
-| 关于页文案 | 产品文案，待修，不在 DOC-1 范围：关于页 `CAPTURE_CORE_SUMMARY`（`app/src/main/java/com/zhangran/app/ui/screen/about/AboutInfo.kt`）写着「来源：AutoAccounting（Gradle 模块内嵌）」，但仓库里没有该 Gradle 模块（`app/settings.gradle.kts` 无子项目）。 |
+| 关于页文案 | 已按 DOC-3 对齐。关于页写明：采集是账然自建的无障碍捕获，识别结果只进待确认；AutoAccounting 未接入，工程里没有该 Gradle 模块（`app/settings.gradle.kts` 无子项目）。当前 APK 未含上游代码，不构成 GPL 衍生。 |
 
 UX-1 已合并。「首页待确认与已确认看起来一样」已修复，不再列为未修。
 

@@ -29,26 +29,20 @@ object AboutInfo {
     /** 开源协议摘要（点「开源协议」展开）。 */
     const val LICENSE_SUMMARY: String =
         "账然自身未声明开源许可（个人自用项目）。\n" +
-            "内嵌采集核心 AutoAccounting 采用 GPL-3.0；仅个人自用、不公开分发，" +
-            "并已保留原作者版权声明。\n" +
-            "如未来公开分发，需重新做许可证合规评估。"
+            "当前 APK 未含 AutoAccounting 上游代码，不构成 GPL 衍生。" +
+            "若将来经批准接入，须重新做许可证评估。"
 
-    const val LICENSE_ROW_DESCRIPTION: String = "GPL-3.0 · 仅个人自用"
+    const val LICENSE_ROW_DESCRIPTION: String = "账然未声明开源许可"
 
-    /** 采集核心来源与许可（点「采集核心」展开）。 */
-    const val CAPTURE_CORE_NAME: String = "AutoAccounting"
-    const val CAPTURE_CORE_REPOSITORY: String =
-        "https://github.com/AutoAccountingOrg/AutoAccounting.git"
-    const val CAPTURE_CORE_COMMIT: String = "34b38f8"
-    const val CAPTURE_CORE_LICENSE: String = "GPL-3.0"
-    const val CAPTURE_CORE_ROW_DESCRIPTION: String = "AutoAccounting · GPL-3.0"
+    /** 采集核心现状（点「采集核心」展开）。不是已接入的上游模块。 */
+    const val CAPTURE_CORE_ROW_DESCRIPTION: String = "自建无障碍捕获 · 未接入上游"
 
     /** 采集核心摘要（页内展开）。 */
     const val CAPTURE_CORE_SUMMARY: String =
-        "来源：AutoAccounting（Gradle 模块内嵌）\n" +
-            "仓库：$CAPTURE_CORE_REPOSITORY\n" +
-            "冻结 commit：$CAPTURE_CORE_COMMIT\n" +
-            "许可：$CAPTURE_CORE_LICENSE · 仅个人自用、不公开分发"
+        "采集是账然自建的无障碍捕获（微信、支付宝的支付结果页）。\n" +
+            "识别结果进入统一候选链，只进待确认。\n" +
+            "AutoAccounting 未接入，工程里没有该 Gradle 模块。\n" +
+            "若另有经批准的切口才可能内嵌，须重新做许可证评估。"
 
     /** 版本文案前缀（实际值来自 `BuildConfig`，格式：`版本 0.1.0 (1)`）。 */
     const val VERSION_PREFIX: String = "版本 "

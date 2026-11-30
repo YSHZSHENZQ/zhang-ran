@@ -37,16 +37,20 @@ class AboutInfoTest {
     }
 
     @Test
-    fun A4_开源信息含来源commit与GPL() {
-        assertTrue(AboutInfo.LICENSE_SUMMARY.contains("GPL-3.0"))
-        assertTrue(AboutInfo.LICENSE_SUMMARY.contains("仅个人自用"))
-        assertTrue(AboutInfo.LICENSE_SUMMARY.contains("未声明开源许可"))
+    fun A4_开源信息与采集核心为未接入口径() {
+        assertTrue(AboutInfo.LICENSE_SUMMARY.contains("账然自身未声明开源许可（个人自用项目）"))
+        assertTrue(AboutInfo.LICENSE_SUMMARY.contains("当前 APK 未含 AutoAccounting 上游代码，不构成 GPL 衍生"))
+        assertTrue(AboutInfo.LICENSE_SUMMARY.contains("若将来经批准接入，须重新做许可证评估"))
+        assertFalse(AboutInfo.LICENSE_SUMMARY.contains("内嵌采集核心"))
+        assertEquals("账然未声明开源许可", AboutInfo.LICENSE_ROW_DESCRIPTION)
 
-        assertEquals("AutoAccounting", AboutInfo.CAPTURE_CORE_NAME)
-        assertTrue(AboutInfo.CAPTURE_CORE_REPOSITORY.contains("AutoAccounting"))
-        assertEquals(7, AboutInfo.CAPTURE_CORE_COMMIT.length)
-        assertTrue(AboutInfo.CAPTURE_CORE_COMMIT.all { it in "0123456789abcdef" })
-        assertEquals("GPL-3.0", AboutInfo.CAPTURE_CORE_LICENSE)
+        assertTrue(AboutInfo.CAPTURE_CORE_SUMMARY.contains("账然自建的无障碍捕获"))
+        assertTrue(AboutInfo.CAPTURE_CORE_SUMMARY.contains("只进待确认"))
+        assertTrue(AboutInfo.CAPTURE_CORE_SUMMARY.contains("AutoAccounting 未接入"))
+        assertTrue(AboutInfo.CAPTURE_CORE_SUMMARY.contains("没有该 Gradle 模块"))
+        assertFalse(AboutInfo.CAPTURE_CORE_SUMMARY.contains("Gradle 模块内嵌"))
+        assertFalse(AboutInfo.CAPTURE_CORE_SUMMARY.contains("冻结 commit"))
+        assertEquals("自建无障碍捕获 · 未接入上游", AboutInfo.CAPTURE_CORE_ROW_DESCRIPTION)
     }
 
     @Test
@@ -72,10 +76,6 @@ class AboutInfoTest {
         append(PRIVACY_LINES.joinToString())
         append(LICENSE_SUMMARY)
         append(LICENSE_ROW_DESCRIPTION)
-        append(CAPTURE_CORE_NAME)
-        append(CAPTURE_CORE_REPOSITORY)
-        append(CAPTURE_CORE_COMMIT)
-        append(CAPTURE_CORE_LICENSE)
         append(CAPTURE_CORE_ROW_DESCRIPTION)
         append(CAPTURE_CORE_SUMMARY)
     }
