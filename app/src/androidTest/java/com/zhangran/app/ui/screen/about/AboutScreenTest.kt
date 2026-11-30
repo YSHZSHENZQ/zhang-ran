@@ -80,16 +80,19 @@ class AboutScreenTest {
     }
 
     @Test
-    fun A4_采集核心含来源与commit() {
+    fun A4_采集核心为自建且未接入() {
         launchAbout()
 
         composeRule.onNodeWithContentDescription("采集核心，双击查看", substring = true)
             .performScrollTo()
             .performClick()
-        composeRule.onNodeWithText("冻结 commit：34b38f8", substring = true)
+        composeRule.onNodeWithText("账然自建的无障碍捕获", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("AutoAccounting", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("AutoAccounting 未接入", substring = true)
+            .assertIsDisplayed()
+        composeRule.onAllNodesWithText("Gradle 模块内嵌", substring = true).assertCountEquals(0)
+        composeRule.onAllNodesWithText("冻结 commit：34b38f8", substring = true).assertCountEquals(0)
     }
 
     @Test
