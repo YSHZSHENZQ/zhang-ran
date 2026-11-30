@@ -418,14 +418,13 @@ overallConfidence
 | 条件 | 系统行为 |
 |---|---|
 | 自动记账开启且连续 24 小时无任何捕获事件 | 自动记账状态置“疑似失效”，首页与自动记账页展示提示 |
-| 连续 72 小时无任何捕获事件 | 展示排查引导（权限、工作模式、**采集核心初始化状态**） |
 | 用户主动关闭自动记账 | 不触发任何提示 |
 
 约束：
 
-- 健康度检查由 WorkManager 周期任务执行。
+- 健康度在进程内计算。`ZhangRanApp.onCreate` 启动 `AutoLedgerStaleFlipMonitor`（应用级协程作用域，`app/src/main/java/com/zhangran/app/di/AppScopeModule.kt` 写明不引入 WorkManager）。`app/gradle/libs.versions.toml` 与 `app/build.gradle.kts` 无该项依赖。状态由 `AutoLedgerStatusSource` 按开关、无障碍授权、上次捕获时间调用 `AutoLedgerHealth.resolve`（`app/src/main/java/com/zhangran/app/domain/service/AutoLedgerHealth.kt` 的 `STALE_AFTER_MILLIS` 为 24 小时，状态 `SUSPECTED_STALE`，文案「疑似失效」）。进入疑似失效时写一条可导出日志，同一次静默只写一条。自动记账页（`app/src/main/java/com/zhangran/app/ui/screen/autoLedger/AutoLedgerScreen.kt`）提示为「已超过 24 小时没有捕获。这只是状态提示，不会新增待确认。」
 - “疑似失效”是状态提示，不得自动创建 Pending 记录，也不得自动关闭自动记账。
-- 首次安装 / 首次开启后的 24 小时内不触发提示（避免误报）。
+- 首次安装 / 首次开启后的 24 小时内不触发提示（`watchStartedAtMillis`，避免误报）。
 
 ### 19.1 必须能被发现的失效模式
 
